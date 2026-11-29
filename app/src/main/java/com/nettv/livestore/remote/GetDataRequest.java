@@ -1,7 +1,6 @@
 package com.nettv.livestore.remote;
 
 import android.content.Context;
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.android.volley.DefaultRetryPolicy;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
@@ -42,7 +41,6 @@ public class GetDataRequest {
     }
 
     public void getResponse(JSONObject jSONObject, String str) {
-        Volley.newRequestQueue(this.context);
         try {
             JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(str, jSONObject, new GetDataRequest$$ExternalSyntheticLambda0(this), new GetDataRequest$$ExternalSyntheticLambda0(this)) { // from class: com.nettv.livestore.remote.GetDataRequest.1
                 @Override // com.android.volley.Request
@@ -52,7 +50,8 @@ public class GetDataRequest {
                     return map;
                 }
             };
-            jsonObjectRequest.setRetryPolicy(new DefaultRetryPolicy(AccessibilityNodeInfoCompat.EXTRA_DATA_TEXT_CHARACTER_LOCATION_ARG_MAX_LENGTH, 1, 1.0f));
+            // Keep first launch responsive when the account endpoint is slow or offline.
+            jsonObjectRequest.setRetryPolicy(new DefaultRetryPolicy(8000, 0, 1.0f));
             VolleySingleton.getInstance(this.context).addToRequestQueue(jsonObjectRequest);
         } catch (Exception unused) {
             this.listener.OnGetResponseResult(null, this.requestCode);

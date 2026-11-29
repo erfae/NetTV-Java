@@ -190,8 +190,8 @@ public class MainActivity extends BaseActivity implements GetDataRequest.OnGetRe
     private void getUserInfoModel() {
         String strTrim = Security.getStringData(Utils.getDeviceId(this), LTVApp.version_name, false, this.preferenceHelper.getSharedPreferenceDeviceType()).trim();
         GetDataRequest getDataRequest = new GetDataRequest(this, 1000);
-        getDataRequest.getResponse(Security.getJsonData(strTrim), Constants.second_response_url);
         getDataRequest.setOnGetResponseListener(this);
+        getDataRequest.getResponse(Security.getJsonData(strTrim), Constants.second_response_url);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

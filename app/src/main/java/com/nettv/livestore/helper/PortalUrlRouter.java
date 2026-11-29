@@ -10,12 +10,12 @@ import java.net.URI;
 public final class PortalUrlRouter {
     private static final String[] PORTAL_BASE_URLS = {
             "http://gadirtv.vip:80",
-            "http://gadir.co:80",
+            "http://cdn.gadirtv.vip:80",
             "http://tv.gadir.co:8000"
     };
     private static final String[] PORTAL_NAMES = {
             "GADIRTV",
-            "GADIR",
+            "CDN",
             "TV GADIR"
     };
 
