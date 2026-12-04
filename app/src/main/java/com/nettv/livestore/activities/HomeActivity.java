@@ -33,6 +33,7 @@ import com.nettv.livestore.models.WordModels;
 import com.nettv.livestore.remote.GetDataRequest;
 import com.nettv.livestore.utils.Security;
 import com.nettv.livestore.utils.Utils;
+import java.util.Locale;
 import org.json.JSONObject;
 import pl.droidsonroids.gif.GifImageView;
 
@@ -75,8 +76,28 @@ public class HomeActivity extends BaseActivity implements View.OnClickListener, 
         this.txt_account.setText(this.wordModels.getAccount());
         this.txt_change.setText(this.wordModels.getChange_playlist());
         this.txt_setting.setText(this.wordModels.getSettings());
-        this.txt_reload.setText(this.wordModels.getReload_portal());
+        this.txt_reload.setText(getReloadPortalLabel());
         this.txt_exit.setText(this.wordModels.getExit());
+    }
+
+    private String getReloadPortalLabel() {
+        String languageCode = this.preferenceHelper.getSharedPreferenceLanguageCode();
+        if (languageCode != null && languageCode.toLowerCase(Locale.ROOT).startsWith("es")) {
+            return "Recargar";
+        }
+        if (languageCode != null && languageCode.toLowerCase(Locale.ROOT).startsWith("en")) {
+            return "Reload";
+        }
+
+        String label = this.wordModels.getReload_portal();
+        if (label == null || label.trim().isEmpty()) {
+            return "Reload";
+        }
+        String normalizedLabel = label.trim().toLowerCase(Locale.ROOT);
+        if (normalizedLabel.startsWith("http://") || normalizedLabel.startsWith("https://")) {
+            return "Reload";
+        }
+        return label;
     }
 
     private String getCurrentPlaylistExpiredDate() {
@@ -302,11 +323,7 @@ public class HomeActivity extends BaseActivity implements View.OnClickListener, 
                 }
                 break;
             case R.id.ly_setting /* 2131427921 */:
-                if (this.progressBar.getVisibility() != 0) {
-                    this.someActivityResultLauncher.launch(new Intent(this, (Class<?>) SettingActivity.class));
-                } else {
-                    showWaitToast();
-                }
+                this.someActivityResultLauncher.launch(new Intent(this, (Class<?>) SettingActivity.class));
                 break;
         }
     }
