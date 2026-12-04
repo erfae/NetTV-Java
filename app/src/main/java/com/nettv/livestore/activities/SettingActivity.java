@@ -44,6 +44,7 @@ import com.nettv.livestore.dlgfragment.ParentControlDlgFragment;
 import com.nettv.livestore.dlgfragment.PayForTvDlgFragment;
 import com.nettv.livestore.dlgfragment.SubtitleSettingDlgFragment;
 import com.nettv.livestore.dlgfragment.UpdateDlgFragment;
+import com.nettv.livestore.helper.AppVersion;
 import com.nettv.livestore.helper.GetSharedInfo;
 import com.nettv.livestore.helper.PreferenceHelper;
 import com.nettv.livestore.helper.RealmController;
@@ -74,12 +75,10 @@ import pl.droidsonroids.gif.GifImageView;
 public class SettingActivity extends BaseActivity implements View.OnClickListener, GetDataRequest.OnGetResponseListener {
     public SettingRecyclerAdapter adapter;
     public AddPlaylistDlgFragment addPlaylistDlgFragment;
-    public double api_version;
     public AppInfoModel appInfoModel;
     public ImageButton btn_back;
     public Button btn_pay;
     public Button btn_tv_pay;
-    public double current_version;
     public HideCategoryDlgFragment hideCategoryDlgFragment;
     public NoConnectionDlgFragment noConnectionDlgFragment;
     public PreferenceHelper preferenceHelper;
@@ -804,6 +803,11 @@ public class SettingActivity extends BaseActivity implements View.OnClickListene
         payForTvDlgFragment.show(supportFragmentManager, "fragment_pay_tv");
     }
 
+    private boolean hasUpdate() {
+        return this.appInfoModel != null
+                && AppVersion.isNewer(this.appInfoModel.getApp_version(), LTVApp.version_name);
+    }
+
     private void showUpdateDlgFragment() {
         String app_is_up_to_date;
         String ok;
@@ -811,7 +815,7 @@ public class SettingActivity extends BaseActivity implements View.OnClickListene
         boolean z;
         LTVApp.instance.versionCheck();
         LTVApp.instance.loadVersion();
-        if (this.api_version > this.current_version) {
+        if (hasUpdate()) {
             z = true;
             app_is_up_to_date = this.wordModels.getNew_software_update_available();
             ok = this.wordModels.getUpdate_now();
@@ -992,10 +996,7 @@ public class SettingActivity extends BaseActivity implements View.OnClickListene
         TextView textView = this.txt_mac_address;
         String str = this.wordModels.getMac_address() + ": " + this.preferenceHelper.getSharedPreferenceMacAddress() + "\n" + this.wordModels.getDevice_key() + ": " + this.preferenceHelper.getSharedPreferenceDeviceKey();
         this.settingLists = getSettingLists(this.wordModels);
-        this.current_version = Double.parseDouble(LTVApp.version_name);
-        double d = Double.parseDouble(this.appInfoModel.getApp_version());
-        this.api_version = d;
-        SettingRecyclerAdapter settingRecyclerAdapter = new SettingRecyclerAdapter(this, this.settingLists, d > this.current_version ? 16 : -1, new LiveActivity$$ExternalSyntheticLambda3(this, 7));
+        SettingRecyclerAdapter settingRecyclerAdapter = new SettingRecyclerAdapter(this, this.settingLists, hasUpdate() ? 16 : -1, new LiveActivity$$ExternalSyntheticLambda3(this, 7));
         this.adapter = settingRecyclerAdapter;
         this.recycler_setting.setAdapter(settingRecyclerAdapter);
         this.recycler_setting.setSelectedPosition(0);
